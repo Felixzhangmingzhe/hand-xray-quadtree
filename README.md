@@ -73,4 +73,8 @@ python ram_nibi/train.py --work work --runs runs --method edge --budget 64 \
 | `results/allocation.csv`, `results/joint_details.csv`, `results/examples.png` | Finger/wrist leaf sizes, individual joint errors, and a fixed test hand with all six partitions |
 | `results/latency.csv`, `latency_trials.csv`, `latency_metadata.json` | Median timings, individual measurements and benchmark environment under `results/` |
 
+From the repository root, run `python analysis/regional_metrics.py > results/regional_metrics.csv` to recover descriptive finger/wrist mean IoU, center error divided by the canvas diagonal, labeled counts and paired differences from Uniform. Individual rows of `joint_details.csv` already average the two seeds. The script weights joints equally within a hand and hands equally within a region.
+
+After the full matrix and latency benchmark, `python analysis/verify_matrix.py` reruns the original Nibi checks on the local artifacts, including patient split isolation, checkpoint selection, recomputed test metrics, regional coverage and timing consistency.
+
 See the [RAM-H1200 authors' benchmark repository](https://github.com/YSongxiao/RAM-H1200) for the dataset's original tasks and evaluation code.

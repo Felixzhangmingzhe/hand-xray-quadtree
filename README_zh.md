@@ -73,4 +73,8 @@ python ram_nibi/train.py --work work --runs runs --method edge --budget 64 \
 | `results/allocation.csv`、`results/joint_details.csv`、`results/examples.png` | 指腕分块边长、逐关节误差、同一张预选手片的六种分块和定位框 |
 | `results/latency.csv`、`latency_trials.csv`、`latency_metadata.json` | `results/` 下的耗时中位数、单次测量和硬件环境 |
 
+在仓库根目录运行 `python analysis/regional_metrics.py > results/regional_metrics.csv`，可复算指关节与腕关节各自的平均 IoU、中心误差与画布对角线之比、样本数及相对 Uniform 的配对差值。`joint_details.csv` 中每个关节的指标已对两个种子取均值。脚本先在每只手内等权平均该区域的关节，再对手片等权平均。
+
+全部训练、汇总和计时结束后，执行 `python analysis/verify_matrix.py` 可在本地复跑 Nibi 正式验收，检查患者划分、验证选模、从预测复算的测试指标、区域标注覆盖和计时记录。
+
 原始任务与作者评测脚本见 [RAM-H1200 官方基准代码](https://github.com/YSongxiao/RAM-H1200)。
